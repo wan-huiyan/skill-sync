@@ -41,7 +41,7 @@ Skill                    Repo                              Type      Status
 ─────────────────────────────────────────────────────────────────────────────
 causal-impact-campaign   wan-huiyan/causal-impact-campaign  authored  IN SYNC
 permutation-validation   wan-huiyan/permutation-validation  authored  DIRTY (SKILL.md)
-field-notes              wan-huiyan/field-notes             fork      IN SYNC
+forked-skill              wan-huiyan/forked-skill             fork      IN SYNC
 agent-review-panel       wan-huiyan/agent-review-panel      authored  DIRTY (SKILL.md, eval-suite.json)
 ```
 
@@ -110,10 +110,10 @@ Stored at `~/.claude/skill-sync-registry.json`:
       "type": "authored",
       "tracked_files": ["SKILL.md", "eval-suite.json", "references/code_templates.md"]
     },
-    "field-notes": {
-      "repo": "wan-huiyan/field-notes",
+    "forked-skill": {
+      "repo": "wan-huiyan/forked-skill",
       "type": "fork",
-      "upstream": "wentingwang21/field-notes",
+      "upstream": "upstream-owner/forked-skill",
       "tracked_files": ["SKILL.md"]
     },
     "claude-statusline": {
@@ -209,6 +209,9 @@ older than the currently installed version, is **WARN, not clean** — the same
 rule as a missing test suite.
 
 ### Pushing updates
+
+**Read the diff first.** These steps copy your local files over a fresh clone, so a change that
+exists only on GitHub is overwritten. The push goes to `main` and fails on a protected branch.
 
 For each dirty skill:
 
