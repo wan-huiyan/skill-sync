@@ -1,4 +1,12 @@
 # skill-sync
+
+> **This repo is retired.** Use [publish-skill](https://github.com/wan-huiyan/publish-skill) 2.7.0 or later. It has the version checklist, a "last verified against version X" line and a read-only drift report. Instead of copying files and pushing them, keep one copy: clone your skill's repo and link the folder that holds SKILL.md into `~/.claude/skills/`. Install in Claude Code:
+>
+> ```
+> /plugin marketplace add wan-huiyan/publish-skill
+> /plugin install publish-skill@wan-huiyan-publish-skill
+> ```
+
 [![GitHub release](https://img.shields.io/github/v/release/wan-huiyan/skill-sync)](https://github.com/wan-huiyan/skill-sync/releases) [![Claude Code](https://img.shields.io/badge/Claude_Code-skill-orange)](https://claude.com/claude-code) [![license](https://img.shields.io/github/license/wan-huiyan/skill-sync)](LICENSE) [![last commit](https://img.shields.io/github/last-commit/wan-huiyan/skill-sync)](https://github.com/wan-huiyan/skill-sync/commits)
 
 After improving skills locally across multiple sessions, pushing changes back to GitHub means cloning, diffing, and copying files for every skill. This skill automates that for your entire published portfolio at once.
@@ -13,7 +21,7 @@ Skill                    Repo                              Type      Status
 ---
 causal-impact-campaign   wan-huiyan/causal-impact-campaign  authored  IN SYNC
 permutation-validation   wan-huiyan/permutation-validation  authored  DIRTY (SKILL.md)
-field-notes              wan-huiyan/field-notes             fork      IN SYNC
+forked-skill             wan-huiyan/forked-skill            fork      IN SYNC
 
 You: /skill-sync push permutation-validation
 Claude: Cloning wan-huiyan/permutation-validation...
@@ -36,7 +44,8 @@ claude plugin install skill-sync@wan-huiyan-skill-sync
 
 **Claude Code (git clone):**
 ```bash
-git clone https://github.com/wan-huiyan/skill-sync.git ~/.claude/skills/skill-sync
+git clone --depth 1 https://github.com/wan-huiyan/skill-sync.git /tmp/skill-sync
+mkdir -p ~/.claude/skills && cp -R /tmp/skill-sync/plugins/skill-sync ~/.claude/skills/skill-sync
 ```
 
 **Cursor** (2.4+):
@@ -83,7 +92,8 @@ npx skills add wan-huiyan/skill-sync --global
 
 - Requires `gh` CLI authenticated with push access to your repos
 - Does not auto-detect new skills — run `/skill-sync init` after using `/publish-skill`
-- Does not handle merge conflicts — if the remote has changes not in your local copy, push will fail and you'll need manual resolution
+- Does not merge: push copies your local files over a fresh clone, so a change that exists only on GitHub is overwritten without warning. Read the diff before you push
+- Push goes straight to `main`, so it fails on a repo with a protected branch
 - Registry is per-machine — not synced across devices
 
 ## Dependencies
